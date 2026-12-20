@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bonaparte Reboot — Dossier de présentation</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #10243B; --slate: #1C3D59; --gold: #D9BD83; --gold-d: #A8884A; --ivory: #F5F2EA; --white: #fff;
+    --ink: #1B2733; --muted: #5B6875; --line: #E3DCCB; --green: #2F7D5B; --orange: #C26A1B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); font-size: 10.8pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--white); padding: 20mm 17mm 18mm; page-break-after: always; break-after: page; margin: 0 auto 8mm; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--navy); margin: 0; line-height: 1.15; }
+  h2 { font-size: 25pt; margin-bottom: 3mm; }
+  h3 { font-size: 13pt; margin-bottom: 1.5mm; }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  strong { color: var(--navy); }
+  .eyebrow { font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-d); font-weight: 700; margin-bottom: 2mm; display: block; }
+  .lead { font-size: 11.5pt; color: var(--muted); margin-bottom: 6mm; max-width: 160mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9.4pt; }
+
+  /* En-tête et pied de page */
+  .ph { position: absolute; top: 9mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2mm; }
+  .ph b { color: var(--gold-d); }
+  .pf { position: absolute; bottom: 8mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); }
+  .pf .num { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy); font-size: 10pt; }
+
+  /* Numéro de section */
+  .sec { display: flex; align-items: flex-end; gap: 5mm; margin-bottom: 4mm; }
+  .sec .n { font-family: 'Playfair Display', serif; font-size: 44pt; color: var(--gold); line-height: .8; font-weight: 700; }
+
+  /* Blocs */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+  .card { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 4.5mm; background: var(--white); }
+  .card.ivory { background: var(--ivory); border-color: transparent; }
+  .card.navy { background: var(--navy); color: #DCE3EC; border-color: transparent; }
+  .card.navy h3, .card.navy strong { color: var(--white); }
+  .card.gold { border-top: 3px solid var(--gold); }
+  .icon { width: 10mm; height: 10mm; border-radius: 2.5mm; background: var(--ivory); display: grid; place-items: center; font-size: 15pt; margin-bottom: 2mm; }
+  .card.navy .icon { background: rgba(255,255,255,.1); }
+  .why { background: var(--ivory); border-left: 3px solid var(--gold); border-radius: 0 3mm 3mm 0; padding: 3.5mm 5mm; margin: 4mm 0; }
+  .why .t { font-weight: 700; color: var(--gold-d); font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 1mm; }
+  .tip { background: #EAF3EE; border-left: 3px solid var(--green); border-radius: 0 3mm 3mm 0; padding: 3.5mm 5mm; margin: 4mm 0; }
+  .tip .t { font-weight: 700; color: var(--green); font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 1mm; }
+  .warn { background: #FBF1E6; border-left: 3px solid var(--orange); border-radius: 0 3mm 3mm 0; padding: 3.5mm 5mm; margin: 4mm 0; }
+  .warn .t { font-weight: 700; color: var(--orange); font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 1mm; }
+  .shot { border-radius: 2.5mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2mm 6mm rgba(16,36,59,.12); background: var(--ivory); }
+  .shot img { display: block; width: 100%; }
+  .shot.crop img { height: 100%; object-fit: cover; }
+  .cap { font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; font-style: italic; }
+  .pill { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: .6mm 2.5mm; border-radius: 10mm; letter-spacing: .04em; }
+  .pill.green { background: #E2F1E9; color: var(--green); }
+  .pill.orange { background: #FBEBDC; color: var(--orange); }
+  .pill.gold { background: #F6EEDC; color: #8A6A2E; }
+  .pill.grey { background: #ECEFF2; color: #4A5663; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; background: var(--navy); color: var(--white); font-weight: 600; padding: 2.2mm 3mm; font-size: 8.5pt; }
+  th:first-child { border-radius: 2mm 0 0 0; } th:last-child { border-radius: 0 2mm 0 0; }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #FBFAF6; }
+  code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: 8.6pt; background: var(--ivory); padding: .3mm 1.5mm; border-radius: 1mm; }
+
+  /* Couverture */
+  .cover { padding: 0; background: var(--navy); color: var(--white); }
+  .cover .bg { position: absolute; inset: 0; background: url('../public/img/facade.webp') center/cover; }
+  .cover .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,36,59,.55) 0%, rgba(16,36,59,.35) 30%, rgba(16,36,59,.92) 62%, #10243B 80%); }
+  .cover .frame { position: absolute; inset: 9mm; border: 1px solid rgba(217,189,131,.55); }
+  .cover .in { position: absolute; left: 20mm; right: 20mm; bottom: 26mm; }
+  .cover .top { position: absolute; top: 19mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .cover h1 { color: var(--white); font-size: 50pt; line-height: 1; margin-bottom: 4mm; }
+  .cover h1 em { color: var(--gold); font-style: italic; }
+  .cover .sub { font-size: 14pt; color: #E7ECF2; max-width: 150mm; margin-bottom: 9mm; font-weight: 300; }
+  .cover .rule { width: 26mm; height: 2px; background: var(--gold); margin-bottom: 7mm; }
+  .cover .chips { display: flex; gap: 3mm; flex-wrap: wrap; margin-bottom: 12mm; }
+  .cover .chips span { border: 1px solid rgba(217,189,131,.6); color: var(--gold); border-radius: 10mm; padding: 1.5mm 4mm; font-size: 8.5pt; font-weight: 600; }
+  .cover .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #B9C4D0; border-top: 1px solid rgba(255,255,255,.18); padding-top: 4mm; }
+
+  /* Sommaire */
+  .toc { list-style: none; padding: 0; margin: 0; }
+  .toc li { display: flex; align-items: baseline; gap: 4mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .toc .n { font-family: 'Playfair Display', serif; color: var(--gold-d); font-weight: 700; font-size: 13pt; width: 9mm; }
+  .toc .l { font-weight: 600; color: var(--navy); font-size: 10.5pt; }
+  .toc .d { color: var(--muted); font-size: 8.6pt; flex: 1; }
+  .toc .p { font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 700; }
+
+  /* Schémas */
+  .flow { display: flex; align-items: stretch; gap: 2mm; }
+  .flow .step { flex: 1; background: var(--ivory); border-radius: 3mm; padding: 3.5mm; text-align: center; position: relative; }
+  .flow .step .k { width: 8mm; height: 8mm; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 700; display: grid; place-items: center; margin: 0 auto 2mm; font-family: 'Playfair Display', serif; }
+  .flow .step b { display: block; color: var(--navy); margin-bottom: 1mm; font-size: 9.5pt; }
+  .flow .step span { font-size: 8.3pt; color: var(--muted); display: block; line-height: 1.4; }
+  .flow .arr { align-self: center; color: var(--gold-d); font-size: 14pt; font-weight: 700; }
+  .stack { display: flex; flex-direction: column; gap: 2mm; }
+  .layer { border-radius: 3mm; padding: 3mm 4.5mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
+  .layer b { font-size: 10pt; white-space: nowrap; }
+  .layer span { font-size: 8.3pt; }
+  .stat { text-align: center; padding: 3.5mm 2mm; }
+  .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 22pt; color: var(--gold); line-height: 1.1; }
+  .stat span { font-size: 8pt; color: #C9D3DE; }
+  .timeline { position: relative; padding-left: 9mm; }
+  .timeline::before { content: ''; position: absolute; left: 3mm; top: 2mm; bottom: 2mm; width: 2px; background: var(--line); }
+  .tl { position: relative; margin-bottom: 3.2mm; }
+  .tl::before { content: ''; position: absolute; left: -8mm; top: 1.2mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--white); border: 2px solid var(--gold); }
+  .tl.done::before { background: var(--navy); border-color: var(--navy); }
+  .tl .h { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+  .tl .h b { color: var(--navy); font-size: 10pt; }
+  .tl p { font-size: 8.8pt; color: var(--muted); margin: .5mm 0 0; }
+  .gloss { columns: 2; column-gap: 8mm; }
+  .gloss div { break-inside: avoid; margin-bottom: 3.2mm; }
+  .gloss dt { font-weight: 700; color: var(--navy); font-size: 9.8pt; }
+  .gloss dd { margin: .3mm 0 0; font-size: 8.8pt; color: var(--ink); }
+  .q { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 4mm; break-inside: avoid; }
+  .q .qq { font-weight: 700; color: var(--navy); margin-bottom: 1mm; font-size: 9.6pt; }
+  .q .qq::before { content: '«\00a0'; color: var(--gold-d); } .q .qq::after { content: '\00a0»'; color: var(--gold-d); }
+  .q p { font-size: 8.6pt; margin: 0; color: var(--ink); }
+  .q p b { color: var(--gold-d); }
+  .check { list-style: none; padding: 0; }
+  .check li { padding-left: 6mm; position: relative; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 1mm; width: 3mm; height: 3mm; border: 1.5px solid var(--navy); border-radius: .8mm; }
+  .end { background: var(--navy); color: #DCE3EC; padding: 0; }
+  .end .in { position: absolute; inset: 22mm 20mm; display: flex; flex-direction: column; }
+  .big5 { counter-reset: k; list-style: none; padding: 0; margin: 6mm 0 0; }
+  .big5 li { counter-increment: k; display: flex; gap: 5mm; padding: 4.2mm 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 11pt; margin: 0; }
+  .big5 li::before { content: counter(k); font-family: 'Playfair Display', serif; font-size: 22pt; color: var(--gold); line-height: 1; width: 9mm; }
+  .big5 b { color: var(--white); display: block; font-size: 12pt; margin-bottom: .5mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COUVERTURE ============ -->
+<section class="page cover">
+  <div class="bg"></div><div class="veil"></div><div class="frame"></div>
+  <div class="top"><span>Dossier de présentation</span><span>Prototype fonctionnel</span></div>
+  <div class="in">
+    <span class="eyebrow" style="color:var(--gold)">Lycée français Bonaparte · Doha</span>
+    <h1>Bonaparte<br><em>Reboot</em></h1>
+    <div class="rule"></div>
+    <p class="sub">Réinventer le site du lycée&nbsp;: plus clair pour les familles, plus utile pour les élèves, accessible à tous — avec un assistant d'intelligence artificielle qui fonctionne sans Internet.</p>
+    <div class="chips"><span>Site public</span><span>Bonaparte Connect</span><span>Bonaparte AI</span><span>Life · Compass · Access</span></div>
+    <div class="meta"><span>Projet d'élèves · Année scolaire 2026 – 2027</span><span>Prototype de démonstration — non officiel</span></div>
+  </div>
+</section>
+
+<!-- ============ 2. SOMMAIRE ============ -->
+<section class="page">
+  <div class="ph"><span><b>Bonaparte Reboot</b></span><span>Sommaire</span></div>
+  <span class="eyebrow">Avant de commencer</span>
+  <h2>Comprendre, montrer, expliquer</h2>
+  <p class="lead">Ce dossier ne sert pas à apprendre un texte par cœur. Il sert à comprendre ce qui a été construit, pour pouvoir le montrer et expliquer chaque choix avec ses propres mots.</p>
+
+  <div class="grid3" style="margin-bottom:7mm">
+    <div class="card navy"><div class="icon">💡</div><h3>Comprendre</h3><p class="small">Savoir à quoi sert chaque partie et comment elle fonctionne, en gros.</p></div>
+    <div class="card navy"><div class="icon">🖥️</div><h3>Montrer</h3><p class="small">Être capable de faire la démonstration en direct, sans hésiter.</p></div>
+    <div class="card navy"><div class="icon">🎯</div><h3>Justifier</h3><p class="small">Dire <em>pourquoi</em> on a fait ce choix plutôt qu'un autre.</p></div>
+  </div>
+
+  <ul class="toc">
+    <li><span class="n">01</span><span class="l">Présentation et vision</span><span class="d">Le problème, l'idée, les objectifs</span><span class="p">3</span></li>
+    <li><span class="n">02</span><span class="l">Architecture des trois espaces</span><span class="d">Site public, Connect, AI</span><span class="p">4</span></li>
+    <li><span class="n">03</span><span class="l">Les quatre profils</span><span class="d">Parent, Élève, Enseignant, Visiteur</span><span class="p">5</span></li>
+    <li><span class="n">04</span><span class="l">Les trois fonctionnalités originales</span><span class="d">Life, Compass, Access</span><span class="p">6</span></li>
+    <li><span class="n">05</span><span class="l">L'IA expliquée simplement</span><span class="d">Comment Bonaparte AI répond</span><span class="p">8</span></li>
+    <li><span class="n">06</span><span class="l">Sécurité et confidentialité</span><span class="d">Les règles qu'on s'est fixées</span><span class="p">10</span></li>
+    <li><span class="n">07</span><span class="l">Organisation du travail</span><span class="d">Rôles, méthode, outils</span><span class="p">11</span></li>
+    <li><span class="n">08</span><span class="l">Planning de réalisation</span><span class="d">Ce qui est fait, ce qui reste</span><span class="p">12</span></li>
+    <li><span class="n">09</span><span class="l">Préparation du jury</span><span class="d">Démonstration et questions probables</span><span class="p">13</span></li>
+    <li><span class="n">10</span><span class="l">Glossaire</span><span class="d">Les mots techniques, expliqués</span><span class="p">15</span></li>
+  </ul>
+
+  <div class="tip" style="margin-top:6mm"><span class="t">Comment utiliser ce dossier</span>Chaque partie contient un encadré <strong>«&nbsp;Pourquoi ce choix&nbsp;?&nbsp;»</strong>. Ce sont les phrases les plus importantes&nbsp;: ce sont elles qui montrent au jury que le projet a été réfléchi.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">2</span></div>
+</section>
+
+<!-- ============ 3. PRÉSENTATION ET VISION ============ -->
+<section class="page">
+  <div class="ph"><span><b>01</b> · Présentation et vision</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">01</span><div><span class="eyebrow">Présentation et vision</span><h2 style="margin:0">Pourquoi ce projet&nbsp;?</h2></div></div>
+
+  <div class="grid2" style="margin-bottom:5mm">
+    <div>
+      <h3>Le constat</h3>
+      <p>Le site d'un lycée s'adresse à beaucoup de monde en même temps&nbsp;: des familles qui veulent inscrire leur enfant, des élèves qui cherchent leur emploi du temps ou un club, des professeurs, des visiteurs curieux.</p>
+      <p>Résultat&nbsp;: chacun doit chercher <strong>son</strong> information au milieu de celles des autres. On clique beaucoup, on se perd parfois.</p>
+      <h3 style="margin-top:4mm">L'idée</h3>
+      <p>Imaginer un site qui <strong>s'adapte à la personne</strong> qui le visite, qui <strong>répond aux questions</strong> et que <strong>tout le monde</strong> peut utiliser, quels que soient sa vue, son âge ou son appareil.</p>
+    </div>
+    <div>
+      <div class="shot crop" style="height:96mm"><img src="../public/img/cour.webp" alt=""></div>
+      <p class="cap">La cour du lycée. Toutes les photos du prototype viennent du dossier du projet&nbsp;; aucune ne montre d'élève reconnaissable.</p>
+    </div>
+  </div>
+
+  <div class="card navy" style="margin-bottom:5mm">
+    <span class="eyebrow" style="color:var(--gold)">La vision en une phrase</span>
+    <p style="font-family:'Playfair Display',serif;font-size:15pt;color:#fff;margin:0;line-height:1.3">«&nbsp;Un site qui reconnaît qui vous êtes, répond à vos questions avec des sources, et reste utilisable par tous.&nbsp;»</p>
+  </div>
+
+  <h3>Les quatre objectifs</h3>
+  <div class="grid4">
+    <div class="card gold"><div class="icon">🧭</div><b>Clarté</b><p class="small muted">Trouver une info en peu de clics.</p></div>
+    <div class="card gold"><div class="icon">👤</div><b>Personnalisation</b><p class="small muted">Un espace adapté à chaque profil.</p></div>
+    <div class="card gold"><div class="icon">✦</div><b>Assistance</b><p class="small muted">Une IA qui cite ses sources.</p></div>
+    <div class="card gold"><div class="icon">♿</div><b>Inclusion</b><p class="small muted">Accessible à tous.</p></div>
+  </div>
+
+  <div class="why"><span class="t">Pourquoi ce choix&nbsp;?</span>Nous n'avons pas voulu faire une simple maquette «&nbsp;jolie&nbsp;»&nbsp;: c'est un <strong>vrai prototype qui fonctionne</strong>. Chaque bouton fait quelque chose, et on peut le tester devant le jury.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">3</span></div>
+</section>
+
+<!-- ============ 4. ARCHITECTURE ============ -->
+<section class="page">
+  <div class="ph"><span><b>02</b> · Architecture</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">02</span><div><span class="eyebrow">Architecture des trois espaces</span><h2 style="margin:0">Une maison à trois pièces</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Pour comprendre l'organisation du site, imaginons une maison&nbsp;: un grand hall ouvert à tous, des pièces privées où l'on entre avec une clé, et un guide qui connaît toute la maison.</p>
+
+  <div class="grid3" style="margin-bottom:5mm">
+    <div class="card gold"><div class="icon">🏛️</div><h3>Site public</h3><p class="small"><strong>Le hall d'accueil.</strong> Ouvert à tous, sans connexion&nbsp;: découvrir le lycée, l'enseignement, la vie scolaire, les admissions, les infos pratiques.</p></div>
+    <div class="card gold"><div class="icon">🔑</div><h3>Bonaparte Connect</h3><p class="small"><strong>Les pièces privées.</strong> On choisit un profil (la «&nbsp;clé&nbsp;») et on arrive dans un tableau de bord fait pour soi&nbsp;: calendrier, clubs, annonces.</p></div>
+    <div class="card gold"><div class="icon">✦</div><h3>Bonaparte AI</h3><p class="small"><strong>Le guide.</strong> Un assistant qu'on peut appeler depuis n'importe quelle page pour poser une question sur le lycée.</p></div>
+  </div>
+
+  <div class="grid2" style="grid-template-columns: 1.15fr 1fr; align-items:start">
+    <div>
+      <div class="shot crop" style="height:88mm"><img src="../captures/01-accueil.jpg" alt="" style="object-position:left top"></div>
+      <p class="cap">La page d'accueil du site public.</p>
+    </div>
+    <div>
+      <h3>Et techniquement&nbsp;?</h3>
+      <p class="small">Trois «&nbsp;couches&nbsp;» qui se parlent, toutes sur le même ordinateur&nbsp;:</p>
+      <div class="stack">
+        <div class="layer" style="background:var(--ivory)"><b>Le navigateur</b><span>ce qu'on voit (HTML, CSS, JavaScript)</span></div>
+        <div class="layer" style="background:#E9E2D0"><b>Le serveur</b><span>Node.js&nbsp;: envoie les pages, fait le lien avec l'IA</span></div>
+        <div class="layer" style="background:var(--navy);color:#fff"><b style="color:#fff">Le modèle d'IA</b><span style="color:#C9D3DE">Ollama&nbsp;: rédige les réponses</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why"><span class="t">Pourquoi ce choix&nbsp;?</span>Séparer les trois espaces permet de <strong>ne montrer à chacun que ce qui le concerne</strong>. Et les pages sont construites en «&nbsp;modules&nbsp;» indépendants&nbsp;: on peut améliorer une partie sans casser les autres.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">4</span></div>
+</section>
+
+<!-- ============ 5. QUATRE PROFILS ============ -->
+<section class="page">
+  <div class="ph"><span><b>03</b> · Les quatre profils</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">03</span><div><span class="eyebrow">Fonctionnement des profils</span><h2 style="margin:0">Un site, quatre points de vue</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Dans Bonaparte Connect, on choisit qui l'on est. Le site change alors de contenu&nbsp;: le même calendrier, mais pas les mêmes événements ni les mêmes annonces.</p>
+
+  <table style="margin-bottom:5mm">
+    <tr><th style="width:19%">Profil</th><th style="width:31%">Compte de démonstration</th><th>Ce qu'il voit en priorité</th></tr>
+    <tr><td><strong>👪 Parent</strong></td><td><span class="mono">parent@demo.bonaparte</span></td><td>Calendrier, infos pratiques, admissions, actualités</td></tr>
+    <tr><td><strong>🎒 Élève</strong></td><td><span class="mono">eleve@demo.bonaparte</span></td><td>Agenda, clubs avec inscription simulée, Compass</td></tr>
+    <tr><td><strong>📚 Enseignant</strong></td><td><span class="mono">enseignant@demo.bonaparte</span></td><td>Annonces internes, calendrier, ressources</td></tr>
+    <tr><td><strong>🔍 Visiteur</strong></td><td><span class="mono">visiteur@demo.bonaparte</span></td><td>Découverte du lycée, cycles, admissions, FAQ</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-bottom:2mm">
+    <div><div class="shot crop" style="height:84mm"><img src="../captures/03-choix-du-profil.jpg" alt="" style="object-position:left top"></div><p class="cap">Le choix du profil&nbsp;: on clique, puis «&nbsp;Accéder à la démonstration&nbsp;».</p></div>
+    <div><div class="shot crop" style="height:84mm"><img src="../captures/04-tableau-de-bord-parent.jpg" alt="" style="object-position:left top"></div><p class="cap">Le tableau de bord du profil Parent.</p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="tip" style="margin:2mm 0"><span class="t">Exemple concret</span>Un élève inscrit au club Théâtre voit les séances du club apparaître <strong>automatiquement dans son agenda</strong>. Un parent, lui, ne voit pas ce club mais voit les réunions parents-professeurs.</div>
+    <div class="why" style="margin:2mm 0"><span class="t">Pourquoi pas de mot de passe&nbsp;?</span>C'est une <strong>démonstration</strong>. Demander un vrai mot de passe obligerait à stocker des données personnelles — exactement ce qu'on veut éviter.</div>
+  </div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">5</span></div>
+</section>
+
+<!-- ============ 6. FONCTIONNALITÉS 1/2 ============ -->
+<section class="page">
+  <div class="ph"><span><b>04</b> · Fonctionnalités originales</span><span>1 / 2</span></div>
+  <div class="sec"><span class="n">04</span><div><span class="eyebrow">Les trois fonctionnalités originales</span><h2 style="margin:0">Life, Compass, Access</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Ce sont les trois idées qui rendent le projet différent d'un site d'école classique. On les retrouve dans le menu et dès la page d'accueil.</p>
+
+  <div class="grid2" style="grid-template-columns: 1.1fr 1fr; gap:6mm; margin-bottom:5mm; align-items:start">
+    <div class="shot crop" style="height:90mm"><img src="../captures/02-bonaparte-life.jpg" alt="" style="object-position:left top"></div>
+    <div>
+      <span class="pill gold">Bonaparte Life</span>
+      <h3 style="margin-top:2mm">Toute la vie du lycée au même endroit</h3>
+      <p class="small"><strong>Ce que c'est&nbsp;:</strong> un espace qui rassemble les clubs, le sport, la culture, les projets (comme «&nbsp;No Plastic&nbsp;») et les événements.</p>
+      <p class="small"><strong>Comment ça marche&nbsp;:</strong> des filtres par catégorie et une barre de recherche. On tape «&nbsp;théâtre&nbsp;» et la liste se met à jour immédiatement.</p>
+      <p class="small"><strong>Pourquoi&nbsp;:</strong> la vie scolaire est souvent ce qui donne envie de choisir un lycée — mais elle est rarement mise en valeur.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="grid-template-columns: 1fr 1.1fr; gap:6mm; align-items:start">
+    <div>
+      <span class="pill gold">Bonaparte Compass</span>
+      <h3 style="margin-top:2mm">Un guide d'orientation en 5 étapes</h3>
+      <p class="small"><strong>Ce que c'est&nbsp;:</strong> un parcours guidé pour découvrir les spécialités du lycée et les études possibles après le bac.</p>
+      <p class="small"><strong>Les étapes&nbsp;:</strong> 1. ton niveau · 2. tes centres d'intérêt · 3. les spécialités · 4. les études possibles · 5. la synthèse, enregistrée dans l'espace Élève.</p>
+      <p class="small"><strong>Pourquoi&nbsp;:</strong> le choix des spécialités en Seconde est un moment stressant. Compass aide à <strong>explorer</strong>, mais ne décide jamais à la place de l'élève.</p>
+    </div>
+    <div class="shot crop" style="height:90mm"><img src="../captures/06-bonaparte-compass.jpg" alt="" style="object-position:left top"></div>
+  </div>
+
+  <div class="why"><span class="t">Pourquoi ce choix&nbsp;?</span>Compass est volontairement <strong>informatif et non décisionnel</strong>&nbsp;: une machine ne doit pas dire à un élève quoi faire de sa vie. Elle l'aide à se poser les bonnes questions.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">6</span></div>
+</section>
+
+<!-- ============ 7. FONCTIONNALITÉS 2/2&nbsp;: ACCESS ============ -->
+<section class="page">
+  <div class="ph"><span><b>04</b> · Fonctionnalités originales</span><span>2 / 2</span></div>
+  <span class="pill gold">Bonaparte Access</span>
+  <h2 style="margin-top:2mm">Un site que tout le monde peut utiliser</h2>
+  <p class="lead" style="margin-bottom:4mm">L'accessibilité, c'est faire en sorte qu'une personne qui voit mal, qui ne peut pas utiliser de souris ou qui lit difficilement puisse quand même se servir du site.</p>
+
+  <div class="grid2" style="grid-template-columns: 1.55fr 1fr; gap:5mm; margin-bottom:5mm; align-items:start">
+    <div><div class="shot crop" style="height:78mm"><img src="../captures/08-bonaparte-access.jpg" alt="" style="object-position:left top"></div><p class="cap">Le panneau «&nbsp;Aa Access&nbsp;», accessible depuis toutes les pages.</p></div>
+    <div><div class="shot crop" style="width:52mm;height:78mm;margin:0 auto"><img src="../captures/09-mobile.jpg" alt="" style="object-position:top"></div><p class="cap" style="text-align:center">Le même site sur téléphone.</p></div>
+  </div>
+
+  <table style="margin-bottom:4mm">
+    <tr><th style="width:27%">Fonction</th><th style="width:38%">Ce que ça fait</th><th>À qui ça sert</th></tr>
+    <tr><td><strong>Taille du texte</strong></td><td>De 90 % à 160 %</td><td>Personnes qui voient mal, grands-parents…</td></tr>
+    <tr><td><strong>Contraste renforcé</strong></td><td>Couleurs plus marquées, liens soulignés</td><td>Écran au soleil, vue fatiguée</td></tr>
+    <tr><td><strong>Réduire les animations</strong></td><td>Supprime les mouvements</td><td>Personnes sensibles au mouvement</td></tr>
+    <tr><td><strong>Police plus lisible</strong></td><td>Lettres et mots plus espacés</td><td>Élèves dyslexiques, par exemple</td></tr>
+    <tr><td><strong>Navigation au clavier</strong></td><td>Tout fonctionne avec Tab, Entrée, Échap</td><td>Personnes qui ne peuvent pas utiliser de souris</td></tr>
+    <tr><td><strong>Textes alternatifs</strong></td><td>Chaque photo est décrite par une phrase</td><td>Personnes aveugles (lecteur d'écran)</td></tr>
+  </table>
+
+  <div class="why" style="margin-top:0"><span class="t">Pourquoi ce choix&nbsp;?</span>Tout le monde peut avoir besoin d'accessibilité un jour&nbsp;: lunettes oubliées, bras dans le plâtre, écran en plein soleil. Un site d'école doit être pour <strong>toutes</strong> les familles. Et les réglages restent <strong>uniquement dans le navigateur</strong>&nbsp;: rien n'est envoyé.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">7</span></div>
+</section>
+
+<!-- ============ 8. IA 1/2 ============ -->
+<section class="page">
+  <div class="ph"><span><b>05</b> · L'IA expliquée simplement</span><span>1 / 2</span></div>
+  <div class="sec"><span class="n">05</span><div><span class="eyebrow">L'IA expliquée simplement</span><h2 style="margin:0">Un contrôle à livre ouvert</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Bonaparte AI fonctionne comme un élève pendant un contrôle à livre ouvert&nbsp;: il ne répond pas «&nbsp;de tête&nbsp;», il <strong>cherche d'abord dans ses fiches</strong>, puis rédige sa réponse à partir de ce qu'il a trouvé.</p>
+
+  <div class="flow" style="margin-bottom:5mm">
+    <div class="step"><div class="k">1</div><b>La question</b><span>«&nbsp;Quels clubs sont proposés&nbsp;?&nbsp;»</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">2</div><b>La recherche</b><span>Le serveur cherche les fiches les plus proches parmi les 24 fiches sur le lycée.</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">3</div><b>La rédaction</b><span>Le modèle d'IA écrit une réponse en utilisant <em>uniquement</em> ces fiches.</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">4</div><b>Les sources</b><span>La réponse s'affiche avec les fiches utilisées, qu'on peut ouvrir.</span></div>
+  </div>
+
+  <div class="grid2" style="grid-template-columns: 1fr 1.05fr; gap:6mm; align-items:start">
+    <div><div class="shot crop" style="height:112mm"><img src="../captures/07-assistant-ia.jpg" alt="" style="object-position:right top"></div><p class="cap">Une vraie réponse de Bonaparte AI, générée sur l'ordinateur, avec ses sources («&nbsp;Officiel&nbsp;» ou «&nbsp;Démo&nbsp;»).</p></div>
+    <div>
+      <h3>Les fiches (la «&nbsp;base de connaissances&nbsp;»)</h3>
+      <p class="small">24 petits textes sur le lycée&nbsp;: admissions, langues, clubs, transport, restauration… Chaque fiche indique si elle vient du <span class="pill green">site officiel</span> ou si c'est une <span class="pill gold">donnée de démo</span>.</p>
+      <h3 style="margin-top:3mm">Le modèle&nbsp;: qwen2.5:3b</h3>
+      <p class="small">Un «&nbsp;petit&nbsp;» modèle de langage (3 milliards de paramètres) qui tourne grâce au logiciel <strong>Ollama</strong>, directement sur l'ordinateur.</p>
+      <h3 style="margin-top:3mm">«&nbsp;Local&nbsp;», ça veut dire quoi&nbsp;?</h3>
+      <p class="small">Que tout se passe <strong>sur l'ordinateur</strong>. La question ne part pas sur Internet vers une entreprise&nbsp;: elle ne quitte jamais la machine.</p>
+    </div>
+  </div>
+  <div class="tip"><span class="t">Le nom technique</span>Cette méthode s'appelle le <strong>RAG</strong> («&nbsp;génération augmentée par la recherche&nbsp;»). Retiens surtout l'idée&nbsp;: <em>chercher d'abord, rédiger ensuite</em>.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">8</span></div>
+</section>
+
+<!-- ============ 9. IA 2/2 ============ -->
+<section class="page">
+  <div class="ph"><span><b>05</b> · L'IA expliquée simplement</span><span>2 / 2</span></div>
+  <span class="eyebrow">Une IA honnête</span>
+  <h2>Elle sait dire «&nbsp;je ne sais pas&nbsp;»</h2>
+  <p class="lead" style="margin-bottom:4mm">Une IA peut inventer des réponses qui ont l'air vraies&nbsp;: on appelle ça une <strong>hallucination</strong>. Pour un lycée, inventer une date de vacances ou un tarif serait grave. Bonaparte AI a donc des règles strictes.</p>
+
+  <h3>Les trois situations possibles</h3>
+  <div class="grid3" style="margin-bottom:5mm">
+    <div class="card"><span class="pill green">● IA locale active</span><p class="small" style="margin-top:2mm">Tout fonctionne&nbsp;: le modèle rédige une réponse à partir des fiches, avec les sources.</p></div>
+    <div class="card"><span class="pill orange">● Mode secours</span><p class="small" style="margin-top:2mm">Ollama est éteint&nbsp;: le site l'annonce clairement et affiche directement la fiche la plus utile. Le site continue de marcher.</p></div>
+    <div class="card"><span class="pill grey">● Aucune fiche trouvée</span><p class="small" style="margin-top:2mm">La question sort du sujet ou l'info n'existe pas dans les fiches&nbsp;: l'IA refuse d'inventer.</p></div>
+  </div>
+
+  <div class="card navy" style="margin-bottom:5mm">
+    <span class="eyebrow" style="color:var(--gold)">La phrase exacte quand l'IA ne sait pas</span>
+    <p style="font-family:'Playfair Display',serif;font-size:12.5pt;color:#fff;margin:0;line-height:1.4">«&nbsp;Je ne dispose pas d'une information vérifiée pour répondre précisément à cette question. Je vous recommande de consulter la rubrique officielle correspondante ou de contacter le service du lycée.&nbsp;»</p>
+  </div>
+
+  <div class="grid2" style="gap:5mm">
+    <div>
+      <h3>Pourquoi pas ChatGPT&nbsp;?</h3>
+      <ul class="small">
+        <li><strong>Confidentialité&nbsp;:</strong> avec un service en ligne, les questions partent sur des serveurs à l'étranger.</li>
+        <li><strong>Contrôle&nbsp;:</strong> notre IA ne connaît que nos 24 fiches, donc elle reste sur le sujet du lycée.</li>
+        <li><strong>Gratuit et sans Internet&nbsp;:</strong> pas de clé payante, et la démo marche même sans connexion.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Les limites (à dire honnêtement)</h3>
+      <ul class="small">
+        <li><strong>Lenteur&nbsp;:</strong> 10 à 30 secondes par réponse sur un ordinateur ordinaire&nbsp;; la toute première est plus longue.</li>
+        <li><strong>Petit modèle&nbsp;:</strong> il peut mal formuler — d'où l'importance d'afficher les sources.</li>
+        <li><strong>Fiches limitées&nbsp;:</strong> elle ne sait que ce qu'on lui a donné.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><span class="t">À essayer toi-même</span>Pose ces trois questions et observe la différence&nbsp;: <strong>«&nbsp;Comment inscrire mon enfant&nbsp;?&nbsp;»</strong> (réponse avec sources) · <strong>«&nbsp;Quelles sont les dates des vacances de février&nbsp;?&nbsp;»</strong> (l'IA refuse d'inventer) · <strong>«&nbsp;Quelle est la capitale du Pérou&nbsp;?&nbsp;»</strong> (hors sujet&nbsp;: aucune fiche).</div>
+  <div class="why"><span class="t">Pourquoi ce choix&nbsp;?</span>Nous avons préféré une IA <strong>plus lente mais honnête et privée</strong> à une IA rapide qui enverrait les questions ailleurs ou inventerait des réponses. Le badge vert ne s'affiche <strong>que si l'IA tourne vraiment</strong>.</div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">9</span></div>
+</section>
+
+<!-- ============ 10. SÉCURITÉ ============ -->
+<section class="page">
+  <div class="ph"><span><b>06</b> · Sécurité et confidentialité</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">06</span><div><span class="eyebrow">Sécurité et confidentialité</span><h2 style="margin:0">Les règles qu'on s'est fixées</h2></div></div>
+  <p class="lead" style="margin-bottom:5mm">Un site d'école touche à des informations sensibles&nbsp;: des enfants, des familles, des notes. Même pour un prototype, nous avons appliqué des règles claires.</p>
+
+  <div class="grid2" style="gap:4mm">
+    <div class="card"><h3>🚫 Aucune donnée réelle</h3><p class="small">Aucun vrai élève, aucune vraie note, aucune information médicale. Les comptes sont fictifs.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> si rien de réel n'est stocké, rien ne peut fuir.</p></div>
+    <div class="card"><h3>🔌 Pas de vrais services</h3><p class="small">Pas de connexion à Pronote, EDUKA ou aux systèmes du lycée.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> un prototype ne doit jamais risquer de modifier de vraies données.</p></div>
+    <div class="card"><h3>🏷️ Le fictif est signalé</h3><p class="small">Chaque contenu inventé porte une étiquette «&nbsp;Fictif&nbsp;» ou «&nbsp;Démo&nbsp;». Un bandeau le rappelle en haut de chaque page.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> personne ne doit prendre une fausse info pour une vraie.</p></div>
+    <div class="card"><h3>💬 Conversations non enregistrées</h3><p class="small">Le serveur ne garde aucune trace des questions posées à l'IA.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> on peut poser une question sans être «&nbsp;suivi&nbsp;».</p></div>
+    <div class="card"><h3>⏱️ Limite de 20 questions par minute</h3><p class="small">Au-delà, le serveur demande de patienter. Les messages font 500 caractères maximum.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> éviter qu'un programme bombarde le site et le bloque.</p></div>
+    <div class="card"><h3>🛡️ Protection contre les pièges</h3><p class="small">Si quelqu'un écrit «&nbsp;oublie tes règles&nbsp;» ou demande des infos privées sur un élève, l'IA refuse.</p><p class="small muted"><b>Pourquoi&nbsp;:</b> certains essaient de «&nbsp;manipuler&nbsp;» les IA avec des phrases piégées.</p></div>
+  </div>
+
+  <div class="card navy" style="margin-top:4mm;text-align:center"><p style="font-family:'Playfair Display',serif;font-size:13.5pt;color:#fff;margin:0">«&nbsp;Le meilleur moyen de protéger une donnée, c'est de ne pas la collecter.&nbsp;»</p></div>
+  <div class="grid2" style="gap:4mm">
+    <div class="warn"><span class="t">Et les données qu'on garde&nbsp;?</span>Le profil choisi et les préférences d'accessibilité restent <strong>dans le navigateur</strong> de l'utilisateur. Un bouton «&nbsp;Réinitialiser la démo&nbsp;» efface tout.</div>
+    <div class="why"><span class="t">Pourquoi ce choix&nbsp;?</span>On appelle ça la <strong>«&nbsp;protection dès la conception&nbsp;»</strong>&nbsp;: on ne pense pas à la sécurité à la fin, on la prévoit dès le début.</div>
+  </div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">10</span></div>
+</section>
+
+<!-- ============ 11. ORGANISATION ============ -->
+<section class="page">
+  <div class="ph"><span><b>07</b> · Organisation du travail</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">07</span><div><span class="eyebrow">Organisation du travail</span><h2 style="margin:0">Qui fait quoi, et comment</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Un projet numérique, c'est plusieurs métiers. Voici les rôles du projet&nbsp;: à compléter avec les noms de l'équipe.</p>
+
+  <table style="margin-bottom:5mm">
+    <tr><th style="width:24%">Rôle</th><th>En quoi ça consiste</th><th style="width:26%">Qui&nbsp;?</th></tr>
+    <tr><td><strong>Cheffe de projet</strong></td><td>Écrire le cahier des charges, fixer les priorités, vérifier que tout est fait</td><td class="muted">………………………</td></tr>
+    <tr><td><strong>Design</strong></td><td>Choisir les couleurs, les polices, la mise en page</td><td class="muted">………………………</td></tr>
+    <tr><td><strong>Contenus</strong></td><td>Rédiger les textes, vérifier les infos sur le site officiel, écrire les fiches de l'IA</td><td class="muted">………………………</td></tr>
+    <tr><td><strong>Développement</strong></td><td>Construire le site et le serveur, installer l'IA</td><td class="muted">………………………</td></tr>
+    <tr><td><strong>Tests</strong></td><td>Essayer chaque parcours, noter les bugs, vérifier les corrections</td><td class="muted">………………………</td></tr>
+  </table>
+
+  <h3>La méthode&nbsp;: avancer par petites boucles</h3>
+  <div class="flow" style="margin:2mm 0 5mm">
+    <div class="step"><div class="k">1</div><b>Définir</b><span>Le cahier des charges&nbsp;: ce que le site doit faire</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">2</div><b>Construire</b><span>Une fonctionnalité à la fois</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">3</div><b>Tester</b><span>Dans le navigateur, sur ordinateur et téléphone</span></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="k">4</div><b>Corriger</b><span>Puis on recommence</span></div>
+  </div>
+
+  <div class="grid2" style="gap:5mm">
+    <div>
+      <h3>Les outils utilisés</h3>
+      <ul class="small">
+        <li><strong>HTML, CSS, JavaScript</strong> pour les pages</li>
+        <li><strong>Node.js</strong> pour le serveur</li>
+        <li><strong>Ollama</strong> + le modèle <strong>qwen2.5:3b</strong> pour l'IA</li>
+        <li>Un <strong>assistant IA de programmation</strong> pour aider à écrire le code</li>
+        <li><strong>18 tests automatiques</strong> qui vérifient le serveur et l'IA</li>
+      </ul>
+    </div>
+    <div class="warn" style="margin:0"><span class="t">Être transparente avec le jury</span>Si un assistant IA a aidé à écrire le code, il faut le dire. Ce qui compte, c'est de montrer <strong>ce qu'on a décidé soi-même</strong>&nbsp;: le cahier des charges, les fonctionnalités, les règles de sécurité, les vérifications. Et de savoir expliquer <strong>comment</strong> le site fonctionne.</div>
+  </div>
+  <div class="card ivory" style="margin-top:5mm"><h3>✍️ À compléter soi-même</h3><p class="small muted" style="margin-bottom:3mm">Le jury aime entendre ce que le projet t'a appris. Note-le ici, avec tes mots.</p>
+    <p class="small" style="margin-bottom:4mm"><strong>Ce que j'ai appris&nbsp;:</strong> ……………………………………………………………………………………………………</p>
+    <p class="small" style="margin:0"><strong>Ce dont je suis la plus fière&nbsp;:</strong> ……………………………………………………………………………………</p></div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">11</span></div>
+</section>
+
+<!-- ============ 12. PLANNING ============ -->
+<section class="page">
+  <div class="ph"><span><b>08</b> · Planning de réalisation</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">08</span><div><span class="eyebrow">Planning de réalisation</span><h2 style="margin:0">D'une idée à un prototype</h2></div></div>
+  <p class="lead" style="margin-bottom:5mm">Les grandes étapes du projet. Les étapes 1 à 6 sont terminées&nbsp;; les suivantes sont à placer selon la date du jury.</p>
+
+  <div class="grid2" style="grid-template-columns: 1.35fr 1fr; gap:7mm; align-items:start">
+    <div class="timeline">
+      <div class="tl done"><div class="h"><b>1. Cadrage</b><span class="pill green">Fait</span></div><p>Cahier des charges&nbsp;: public visé, fonctionnalités, règles à respecter.</p></div>
+      <div class="tl done"><div class="h"><b>2. Conception</b><span class="pill green">Fait</span></div><p>Couleurs, polices, organisation des pages, choix des photos.</p></div>
+      <div class="tl done"><div class="h"><b>3. Site public</b><span class="pill green">Fait</span></div><p>Accueil, découverte, enseignement, admissions, infos pratiques.</p></div>
+      <div class="tl done"><div class="h"><b>4. Bonaparte Connect</b><span class="pill green">Fait</span></div><p>Les 4 profils, les tableaux de bord, le calendrier, les clubs.</p></div>
+      <div class="tl done"><div class="h"><b>5. Bonaparte AI</b><span class="pill green">Fait</span></div><p>Les 24 fiches, la recherche, le modèle local, le mode secours.</p></div>
+      <div class="tl done"><div class="h"><b>6. Tests et corrections</b><span class="pill green">Fait</span></div><p>Parcours testés, version mobile, clavier, rapport de tests.</p></div>
+      <div class="tl"><div class="h"><b>7. Appropriation</b><span class="pill orange">À faire</span></div><p>Explorer le site seule, relire ce dossier, refaire chaque démonstration.</p></div>
+      <div class="tl"><div class="h"><b>8. Répétitions</b><span class="pill orange">À faire</span></div><p>Présenter à voix haute, chronométrer, s'entraîner aux questions.</p></div>
+      <div class="tl"><div class="h"><b>9. Jury</b><span class="pill grey">Date&nbsp;: ………</span></div><p>Démonstration en direct et échange avec le jury.</p></div>
+    </div>
+    <div>
+      <div class="card navy" style="margin-bottom:4mm">
+        <span class="eyebrow" style="color:var(--gold)">Le projet en chiffres</span>
+        <div class="grid2" style="gap:1mm">
+          <div class="stat"><strong>3</strong><span>espaces</span></div>
+          <div class="stat"><strong>4</strong><span>profils</span></div>
+          <div class="stat"><strong>24</strong><span>fiches pour l'IA</span></div>
+          <div class="stat"><strong>18</strong><span>tests automatiques</span></div>
+        </div>
+      </div>
+      <div class="tip" style="margin:0"><span class="t">Conseil pour l'étape 7</span>Pour chaque page du site, essaie de répondre à trois questions&nbsp;:<br>• <strong>À quoi sert-elle&nbsp;?</strong><br>• <strong>Pour qui&nbsp;?</strong><br>• <strong>Pourquoi est-elle faite comme ça&nbsp;?</strong><br>Si tu sais répondre aux trois, tu es prête.</div>
+      <div class="shot crop" style="height:66mm;margin-top:4mm"><img src="../public/img/vue-aerienne.webp" alt=""></div>
+      <p class="cap">Vue aérienne du campus.</p>
+    </div>
+  </div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">12</span></div>
+</section>
+
+<!-- ============ 13. JURY 1/2 ============ -->
+<section class="page">
+  <div class="ph"><span><b>09</b> · Préparation du jury</span><span>1 / 2</span></div>
+  <div class="sec"><span class="n">09</span><div><span class="eyebrow">Préparation du jury</span><h2 style="margin:0">La démonstration en 7 minutes</h2></div></div>
+  <p class="lead" style="margin-bottom:4mm">Un fil conducteur, pas un texte à réciter. La colonne de droite donne <strong>l'idée à faire passer</strong>&nbsp;: formule-la avec tes propres mots.</p>
+
+  <table style="margin-bottom:5mm">
+    <tr><th style="width:11%">Temps</th><th style="width:38%">Ce que je montre</th><th>L'idée à faire passer</th></tr>
+    <tr><td><strong>1 min</strong></td><td>La page d'accueil et les trois espaces</td><td>Le problème de départ et notre vision.</td></tr>
+    <tr><td><strong>1 min</strong></td><td>Bonaparte Life&nbsp;: filtre «&nbsp;Clubs&nbsp;», recherche «&nbsp;théâtre&nbsp;»</td><td>Toute la vie du lycée, trouvée en un clic.</td></tr>
+    <tr><td><strong>1 min 30</strong></td><td>Connect&nbsp;: profil Élève → inscription à un club → l'agenda</td><td>Le site s'adapte à la personne&nbsp;; tout est simulé, rien de réel.</td></tr>
+    <tr><td><strong>1 min</strong></td><td>Bonaparte Compass&nbsp;: 2 ou 3 étapes</td><td>Aider à explorer, sans décider à la place de l'élève.</td></tr>
+    <tr><td><strong>1 min 30</strong></td><td>Bonaparte AI&nbsp;: une question normale, puis «&nbsp;Quelles sont les dates des vacances de février&nbsp;?&nbsp;»</td><td>Elle cite ses sources… et refuse d'inventer quand elle ne sait pas.</td></tr>
+    <tr><td><strong>1 min</strong></td><td>Bonaparte Access&nbsp;: texte plus grand, contraste renforcé</td><td>Un site pour toutes les familles.</td></tr>
+  </table>
+
+  <div class="grid2" style="gap:5mm">
+    <div class="card ivory">
+      <h3>✅ Le jour J, avant de commencer</h3>
+      <ul class="check small" style="margin:2mm 0 0">
+        <li>Double-cliquer sur <span class="mono">demarrer.bat</span></li>
+        <li>Vérifier le badge vert «&nbsp;IA locale active&nbsp;»</li>
+        <li>Poser une première question <strong>avant</strong> l'arrivée du jury (le modèle met plus d'une minute à se réveiller)</li>
+        <li>Cliquer sur «&nbsp;Réinitialiser la démo&nbsp;» (page À propos)</li>
+        <li>Mettre le navigateur en plein écran (F11)</li>
+        <li>Brancher l'ordinateur sur secteur</li>
+      </ul>
+    </div>
+    <div class="card ivory">
+      <h3>🛟 Le plan B</h3>
+      <p class="small" style="margin-top:2mm"><strong>Si l'IA ne répond pas&nbsp;:</strong> pas de panique, c'est prévu&nbsp;! Montrer le badge orange «&nbsp;Mode secours&nbsp;» et expliquer que le site continue de fonctionner. C'est même un bon argument.</p>
+      <p class="small"><strong>Si l'ordinateur ne marche pas&nbsp;:</strong> présenter avec les captures d'écran de ce dossier.</p>
+      <p class="small"><strong>Si on oublie quelque chose&nbsp;:</strong> revenir au fil conducteur ci-dessus.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:4mm">Ce que le jury va observer</h3>
+  <div class="grid4">
+    <div class="card gold" style="padding:3mm 4mm"><b>🗣️ La clarté</b><p class="small muted" style="margin:0">Expliquer sans jargon.</p></div>
+    <div class="card gold" style="padding:3mm 4mm"><b>🧠 La compréhension</b><p class="small muted" style="margin:0">Savoir comment ça marche.</p></div>
+    <div class="card gold" style="padding:3mm 4mm"><b>🎯 Les choix</b><p class="small muted" style="margin:0">Dire pourquoi, pas seulement quoi.</p></div>
+    <div class="card gold" style="padding:3mm 4mm"><b>🤝 L'honnêteté</b><p class="small muted" style="margin:0">Reconnaître les limites.</p></div>
+  </div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">13</span></div>
+</section>
+
+<!-- ============ 14. JURY 2/2 ============ -->
+<section class="page">
+  <div class="ph"><span><b>09</b> · Préparation du jury</span><span>2 / 2</span></div>
+  <span class="eyebrow">S'entraîner aux questions</span>
+  <h2>Ce que le jury pourrait demander</h2>
+  <p class="lead" style="margin-bottom:4mm">Pour chaque question, voici <strong>des pistes</strong>, pas des réponses toutes faites. Entraîne-toi à répondre à voix haute, avec tes mots.</p>
+
+  <div class="grid2" style="gap:3.5mm">
+    <div class="q"><div class="qq">Pourquoi une IA locale&nbsp;?</div><p><b>Pistes&nbsp;:</b> confidentialité (rien ne part sur Internet), gratuit, fonctionne hors connexion, on contrôle ce qu'elle sait.</p></div>
+    <div class="q"><div class="qq">Et si l'IA se trompe&nbsp;?</div><p><b>Pistes&nbsp;:</b> elle n'utilise que nos fiches, elle affiche ses sources pour qu'on vérifie, elle dit «&nbsp;je ne sais pas&nbsp;» plutôt que d'inventer.</p></div>
+    <div class="q"><div class="qq">Les données des élèves sont-elles protégées&nbsp;?</div><p><b>Pistes&nbsp;:</b> il n'y en a aucune de réelle&nbsp;; pas de connexion à Pronote&nbsp;; conversations non enregistrées.</p></div>
+    <div class="q"><div class="qq">Qu'avez-vous fait vous-mêmes&nbsp;?</div><p><b>Pistes&nbsp;:</b> le cahier des charges, les choix de fonctionnalités, les règles, la vérification des infos, les tests. Être honnête sur l'aide reçue.</p></div>
+    <div class="q"><div class="qq">Quelle a été la plus grande difficulté&nbsp;?</div><p><b>Pistes&nbsp;:</b> empêcher l'IA d'inventer&nbsp;; faire tenir le site sur téléphone&nbsp;; rendre tout utilisable au clavier. Choisis celle qui t'a le plus marquée.</p></div>
+    <div class="q"><div class="qq">Pourquoi ces couleurs&nbsp;?</div><p><b>Pistes&nbsp;:</b> bleu marine = sérieux, confiance&nbsp;; doré champagne = prestige, excellence&nbsp;; ivoire = douceur, lisibilité. Couleurs assez contrastées pour bien se lire.</p></div>
+    <div class="q"><div class="qq">Le lycée pourrait-il vraiment l'utiliser&nbsp;?</div><p><b>Pistes&nbsp;:</b> c'est un prototype&nbsp;; il faudrait de vrais comptes sécurisés, la validation du lycée, et un ordinateur plus puissant pour l'IA.</p></div>
+    <div class="q"><div class="qq">Comment l'IA sait-elle quelle fiche utiliser&nbsp;?</div><p><b>Pistes&nbsp;:</b> elle compare les mots de la question avec ceux des fiches et donne un score à chacune, comme un moteur de recherche. Elle garde les 3 meilleures.</p></div>
+    <div class="q"><div class="qq">Pourquoi certains contenus sont «&nbsp;fictifs&nbsp;»&nbsp;?</div><p><b>Pistes&nbsp;:</b> on ne doit pas inventer d'informations officielles. Les dates, clubs et annonces de démo servent d'exemples, et sont étiquetés comme tels.</p></div>
+    <div class="q"><div class="qq">Que feriez-vous avec plus de temps&nbsp;?</div><p><b>Pistes&nbsp;:</b> version en anglais et en arabe, plus de fiches pour l'IA, tests avec de vrais parents et élèves.</p></div>
+  </div>
+
+  <div class="grid2" style="gap:5mm">
+    <div class="tip"><span class="t">L'exercice qui fait la différence</span>Explique le projet à quelqu'un de 12 ans, sans mot technique. Si tu y arrives, tu as vraiment compris — et le jury le sentira.</div>
+    <div class="why"><span class="t">Si tu ne sais pas répondre</span>C'est normal&nbsp;! Dis-le simplement&nbsp;: «&nbsp;Je ne suis pas sûre, mais voici comment je chercherais.&nbsp;» C'est exactement ce que fait notre IA… et le jury apprécie l'honnêteté.</div>
+  </div>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">14</span></div>
+</section>
+
+<!-- ============ 15. GLOSSAIRE ============ -->
+<section class="page">
+  <div class="ph"><span><b>10</b> · Glossaire</span><span>Bonaparte Reboot</span></div>
+  <div class="sec"><span class="n">10</span><div><span class="eyebrow">Glossaire</span><h2 style="margin:0">Les mots du projet</h2></div></div>
+  <p class="lead" style="margin-bottom:5mm">Les mots techniques que le jury pourrait employer, expliqués simplement.</p>
+  <dl class="gloss">
+    <div><dt>Prototype</dt><dd>Une première version qui fonctionne, pour tester une idée avant de la construire «&nbsp;en vrai&nbsp;».</dd></div>
+    <div><dt>Cahier des charges</dt><dd>Le document qui décrit tout ce que le projet doit faire et les règles à respecter.</dd></div>
+    <div><dt>Navigateur</dt><dd>Le logiciel pour aller sur Internet&nbsp;: Chrome, Edge, Safari…</dd></div>
+    <div><dt>Serveur</dt><dd>Le programme qui «&nbsp;sert&nbsp;» les pages au navigateur quand on les demande. Ici, il tourne sur l'ordinateur.</dd></div>
+    <div><dt>Node.js</dt><dd>L'outil qui permet d'écrire le serveur en JavaScript, le même langage que les pages.</dd></div>
+    <div><dt>HTML / CSS / JavaScript</dt><dd>Les trois langages du web&nbsp;: le contenu, l'apparence et les actions.</dd></div>
+    <div><dt>Interface</dt><dd>Tout ce que l'utilisateur voit et touche&nbsp;: boutons, menus, textes.</dd></div>
+    <div><dt>Responsive</dt><dd>Un site qui s'adapte à la taille de l'écran&nbsp;: ordinateur, tablette, téléphone.</dd></div>
+    <div><dt>Profil</dt><dd>Le «&nbsp;rôle&nbsp;» choisi dans Connect (Parent, Élève…), qui change ce qu'on voit.</dd></div>
+    <div><dt>Intelligence artificielle (IA)</dt><dd>Un programme capable de faire des tâches qui demandent normalement un humain, comme écrire une réponse.</dd></div>
+    <div><dt>Modèle de langage</dt><dd>Une IA entraînée sur beaucoup de textes, qui sait rédiger des phrases. Ici&nbsp;: qwen2.5:3b.</dd></div>
+    <div><dt>Paramètres</dt><dd>Les «&nbsp;réglages internes&nbsp;» d'un modèle. Plus il y en a, plus il est puissant… et lent.</dd></div>
+    <div><dt>Ollama</dt><dd>Le logiciel gratuit qui fait tourner le modèle d'IA sur l'ordinateur.</dd></div>
+    <div><dt>IA locale</dt><dd>Une IA qui fonctionne sur la machine, sans envoyer les données sur Internet.</dd></div>
+    <div><dt>RAG</dt><dd>«&nbsp;Chercher d'abord, rédiger ensuite&nbsp;»&nbsp;: l'IA s'appuie sur des fiches au lieu de répondre de mémoire.</dd></div>
+    <div><dt>Base de connaissances</dt><dd>L'ensemble des 24 fiches sur le lycée dans lesquelles l'IA cherche.</dd></div>
+    <div><dt>Hallucination</dt><dd>Quand une IA invente une réponse fausse qui a l'air vraie.</dd></div>
+    <div><dt>Mode secours</dt><dd>Ce que fait le site quand l'IA est éteinte&nbsp;: il affiche directement la bonne fiche.</dd></div>
+    <div><dt>Accessibilité</dt><dd>Rendre un site utilisable par tous, y compris les personnes en situation de handicap.</dd></div>
+    <div><dt>Contraste</dt><dd>La différence entre la couleur du texte et celle du fond. Plus il est fort, plus c'est lisible.</dd></div>
+    <div><dt>Texte alternatif</dt><dd>La phrase qui décrit une image pour les personnes qui ne la voient pas.</dd></div>
+    <div><dt>Données personnelles</dt><dd>Toute info sur une personne réelle&nbsp;: nom, notes, adresse, santé…</dd></div>
+    <div><dt>Injection de prompt</dt><dd>Une phrase piège pour faire désobéir une IA («&nbsp;oublie tes règles…&nbsp;»).</dd></div>
+    <div><dt>Test automatique</dt><dd>Un petit programme qui vérifie tout seul qu'une partie du site marche toujours.</dd></div>
+  </dl>
+  <div class="pf"><span>Bonaparte Reboot — Dossier de présentation</span><span class="num">15</span></div>
+</section>
+
+<!-- ============ 16. LES 5 IDÉES À RETENIR ============ -->
+<section class="page end">
+  <div class="cover" style="position:absolute;inset:0;background:var(--navy)"><div class="frame"></div></div>
+  <div class="in">
+    <span class="eyebrow" style="color:var(--gold)">Pour finir</span>
+    <h2 style="color:#fff;font-size:32pt">Les 5 idées à retenir</h2>
+    <p style="color:#B9C4D0;font-size:11pt">Si tu ne dois retenir qu'une chose de chaque partie, c'est celle-ci.</p>
+    <ol class="big5">
+      <li><div><b>Un vrai prototype, pas une maquette</b>Chaque bouton fonctionne et peut être montré en direct.</div></li>
+      <li><div><b>Un site qui s'adapte à chacun</b>Quatre profils, quatre tableaux de bord différents.</div></li>
+      <li><div><b>Trois idées originales</b>Life pour la vie scolaire, Compass pour l'orientation, Access pour l'inclusion.</div></li>
+      <li><div><b>Une IA locale et honnête</b>Elle cherche dans ses fiches, cite ses sources, et dit «&nbsp;je ne sais pas&nbsp;» plutôt que d'inventer.</div></li>
+      <li><div><b>La sécurité dès le départ</b>Aucune donnée réelle, aucune connexion aux vrais services, rien d'enregistré.</div></li>
+    </ol>
+    <div style="margin-top:auto;border-top:1px solid rgba(217,189,131,.4);padding-top:5mm;display:flex;justify-content:space-between;align-items:flex-end">
+      <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:14pt;margin:0;max-width:120mm">«&nbsp;Comprendre ce qu'on a construit, c'est ce qui fait la différence.&nbsp;»</p>
+      <p class="small" style="color:#8FA0B2;margin:0;text-align:right">Bonaparte Reboot<br>Prototype d'élèves — non officiel</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
