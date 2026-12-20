@@ -1,0 +1,13 @@
+{
+  "name": "bonaparte-reboot",
+  "version": "1.0.0",
+  "description": "Prototype Bonaparte Reboot : site du Lycée français Bonaparte de Doha, portail Bonaparte Connect et assistant IA local Bonaparte AI.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "start:lan": "node server.js --lan",
+    "test": "node tests/run-tests.js"
+  },
+  "engines": { "node": ">=18" }
+}

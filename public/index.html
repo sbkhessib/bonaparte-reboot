@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lycée français Bonaparte — Bonaparte Reboot</title>
+  <meta name="description" content="Prototype de refonte du site du Lycée français Bonaparte de Doha : site institutionnel, portail Bonaparte Connect et assistant local Bonaparte AI.">
+  <meta name="theme-color" content="#10243B">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Polices : chargées si internet est disponible, sinon polices système équivalentes. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <div class="demo-banner" role="note">
+    <span>Prototype <strong>Bonaparte Reboot</strong><span class="hide-sm"> — projet d'élèves. Les contenus marqués « Fictif » sont des données de démonstration.</span></span>
+    <a href="https://lycee-bonaparte.fr/" target="_blank" rel="noopener">Site officiel du lycée ↗</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#/" class="brand" aria-label="Lycée français Bonaparte — accueil">
+        <span class="brand-logo" id="brand-logo" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-kicker">Lycée français de Doha</span>
+          <span class="brand-name">Bonaparte</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#/" data-nav="accueil">Accueil</a></li>
+          <li><a href="#/decouvrir" data-nav="decouvrir">Découvrir le lycée</a></li>
+          <li><a href="#/enseignement" data-nav="enseignement">Enseignement</a></li>
+          <li><a href="#/vie" data-nav="vie">Bonaparte Life</a></li>
+          <li><a href="#/compass" data-nav="orientation">Bonaparte Compass</a></li>
+          <li><a href="#/admissions" data-nav="admissions">Admissions</a></li>
+          <li><a href="#/pratique" data-nav="pratique">Infos pratiques</a></li>
+          <li class="nav-mobile-only"><a href="#/connect" data-nav="connect">Bonaparte Connect</a></li>
+          <li class="nav-mobile-only"><button type="button" class="linklike" data-action="open-ai">Assistant IA</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm access-btn" data-action="open-a11y" aria-haspopup="dialog" aria-controls="a11y-panel" title="Bonaparte Access : préférences d'accessibilité">
+          <span aria-hidden="true">Aa</span><span class="hide-sm"> Access</span><span class="sr-only"> — préférences d'accessibilité</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm hide-sm ai-head-btn" data-action="open-ai">
+          <span aria-hidden="true">✦</span> Assistant IA
+        </button>
+        <a href="#/connect" class="btn btn-gold btn-sm" id="connect-btn">Bonaparte Connect</a>
+        <button type="button" class="icon-btn menu-toggle" aria-controls="main-nav" aria-expanded="false" data-action="toggle-menu">
+          <span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="app" aria-live="off"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Lycée français Bonaparte</p>
+        <p>Établissement du réseau AEFE, homologué par le ministère français de l'Éducation nationale.<br>Al Intisar Street, Doha, Qatar.</p>
+      </div>
+      <nav aria-label="Liens de pied de page">
+        <ul class="footer-links">
+          <li><a href="#/actualites">Actualités</a></li>
+          <li><a href="#/faq">Questions fréquentes</a></li>
+          <li><a href="#/orientation">Orientation</a></li>
+          <li><a href="#/accessibilite">Bonaparte Access</a></li>
+          <li><a href="#/a-propos">À propos du prototype</a></li>
+          <li><a href="https://lycee-bonaparte.fr/en/contact-us/" target="_blank" rel="noopener">Contact officiel ↗</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">Bonaparte Reboot — prototype réalisé par deux élèves de Terminale. Aucune donnée personnelle réelle, aucun service du lycée connecté. Les informations officielles font foi sur <a href="https://lycee-bonaparte.fr/" target="_blank" rel="noopener">lycee-bonaparte.fr</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Bonaparte AI (AI-01) -->
+  <section class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-title" hidden>
+    <header class="ai-head">
+      <div class="ai-id">
+        <span class="ai-logo" aria-hidden="true">✦</span>
+        <div>
+          <h2 id="ai-title">Bonaparte AI</h2>
+          <p class="ai-sub">Assistant local de démonstration</p>
+        </div>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="icon-btn sm" data-action="ai-new" title="Nouvelle conversation"><span aria-hidden="true">＋</span><span class="sr-only">Nouvelle conversation</span></button>
+        <button type="button" class="icon-btn sm" data-action="ai-clear" title="Effacer l'historique"><span aria-hidden="true">🗑</span><span class="sr-only">Effacer l'historique</span></button>
+        <button type="button" class="icon-btn sm" data-action="close-ai" title="Fermer"><span aria-hidden="true">✕</span><span class="sr-only">Fermer l'assistant</span></button>
+      </div>
+    </header>
+    <div class="ai-status" id="ai-status" role="status"></div>
+    <div class="ai-log" id="ai-log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="ai-suggest" id="ai-suggest"></div>
+    <form class="ai-form" id="ai-form" autocomplete="off">
+      <label for="ai-input" class="sr-only">Votre question</label>
+      <textarea id="ai-input" rows="2" maxlength="500" placeholder="Posez votre question sur le lycée…" aria-describedby="ai-hint"></textarea>
+      <button type="submit" class="btn btn-navy" id="ai-send">Envoyer</button>
+      <p id="ai-hint" class="ai-hint"><span id="ai-count">0</span>/500 · Entrée pour envoyer, Maj+Entrée pour aller à la ligne. Ne saisissez aucune donnée personnelle.</p>
+    </form>
+  </section>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Bonaparte Access (ACC-01) -->
+  <section class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-title" hidden>
+    <div class="a11y-head">
+      <h2 id="a11y-title">Bonaparte Access</h2>
+      <button type="button" class="icon-btn sm" data-action="close-a11y"><span aria-hidden="true">✕</span><span class="sr-only">Fermer les préférences</span></button>
+    </div>
+    <div id="a11y-controls"></div>
+  </section>
+
+  <!-- Boîte de confirmation générique -->
+  <div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title"></h2>
+      <div id="modal-text"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Annuler</button>
+        <button type="button" class="btn btn-navy" id="modal-ok">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-zone" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views-public.js"></script>
+  <script src="js/views-connect.js"></script>
+  <script src="js/compass.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

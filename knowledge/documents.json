@@ -1,0 +1,280 @@
+{
+  "_info": "Base documentaire locale de Bonaparte AI. Chaque passage indique sa source. 'officiel' = information publiée sur lycee-bonaparte.fr (consultée le 20/12/2026). 'demo' = contenu fictif de démonstration. Seuls les responsables du projet modifient ce fichier.",
+  "documents": [
+    {
+      "id": "presentation",
+      "titre": "Présentation du lycée",
+      "rubrique": "#/decouvrir",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le Lycée français Bonaparte de Doha est un établissement privé international membre du réseau de l'AEFE (Agence pour l'enseignement français à l'étranger), homologué par le ministère français de l'Éducation nationale. Il accueille les élèves de la maternelle à la Terminale et suit les programmes officiels français. Il est en activité depuis plus de 40 ans au Qatar et accueille plus de 2 100 élèves de plus de 70 nationalités."
+    },
+    {
+      "id": "valeurs",
+      "titre": "Valeurs et projet d'établissement",
+      "rubrique": "#/decouvrir/valeurs",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/educational-excellence-at-the-service-of-all-students/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "La devise du projet d'établissement est « Excellence pour tous, réussite de chacun ». Le lycée met en avant l'exigence, l'esprit critique, la créativité, l'inclusion et la formation de citoyens du monde. Les valeurs républicaines liberté, égalité, fraternité sont inscrites à l'entrée du lycée. Quatre parcours éducatifs accompagnent les élèves : parcours Avenir, parcours citoyen, parcours d'éducation artistique et culturelle et parcours éducatif de santé."
+    },
+    {
+      "id": "accompagnement",
+      "titre": "Accompagnement des élèves",
+      "rubrique": "#/decouvrir/projet",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/educational-excellence-at-the-service-of-all-students/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le lycée propose du tutorat, un soutien en français pour les élèves non francophones et une prise en charge des élèves à besoins éducatifs particuliers (EBEP), avec l'appui d'infirmiers, d'un psychologue et d'AESH (accompagnants d'élèves en situation de handicap)."
+    },
+    {
+      "id": "campus",
+      "titre": "Le campus",
+      "rubrique": "#/decouvrir/campus",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le campus comprend des laboratoires de sciences, des salles de technologie, un terrain de football, une piste d'athlétisme, une piscine, une salle de danse, une salle de musculation, un mur d'escalade, deux gymnases, un auditorium de plus de 200 places, un Fab'Lab, une salle d'exposition, un self et des bibliothèques. L'adresse publique est Al Intisar Street, Doha, Qatar."
+    },
+    {
+      "id": "cycles",
+      "titre": "Les cycles d'enseignement",
+      "rubrique": "#/enseignement",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=347",
+      "profils": [
+        "tous"
+      ],
+      "texte": "L'enseignement est organisé en quatre étapes. Maternelle (cycle 1 : petite, moyenne et grande section, de 3 à 5 ans). École élémentaire (cycles 2 et 3 : du CP au CM2, de 6 à 10 ans). Collège (cycles 3 et 4 : de la 6e à la 3e, de 11 à 14 ans), qui prépare au Diplôme national du brevet (DNB). Lycée (Seconde, Première, Terminale, de 15 à 17 ans), qui prépare au baccalauréat français."
+    },
+    {
+      "id": "langues",
+      "titre": "Langues enseignées",
+      "rubrique": "#/enseignement/langues",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=347",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Cinq langues sont enseignées : français, arabe, anglais, espagnol et latin. L'arabe est proposé en continuité depuis le primaire et reste ouvert aux débutants. Au collège, l'arabe peut être étudié comme troisième langue vivante de la 5e à la 3e, et une section européenne anglais ou arabe est possible à partir de la 4e. Au lycée sont proposés les enseignements optionnels LVC arabe et LVC espagnol, ainsi que les sections européennes anglais et arabe. Une section britannique internationale existe également. Le lycée prépare à des certifications comme Cambridge (KET, PET, FCE, IELTS) et DELE pour l'espagnol."
+    },
+    {
+      "id": "specialites",
+      "titre": "Spécialités du lycée",
+      "rubrique": "#/orientation",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=347",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Au lycée général, les élèves choisissent trois enseignements de spécialité en Première, puis en conservent deux en Terminale. Les spécialités listées par le lycée sont : mathématiques ; sciences de la vie et de la Terre (SVT) ; physique-chimie ; histoire-géographie, géopolitique et sciences politiques (HGGSP) ; sciences économiques et sociales (SES) ; langues, littératures et cultures étrangères (LLCE)."
+    },
+    {
+      "id": "orientation",
+      "titre": "Orientation et études supérieures",
+      "rubrique": "#/orientation",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=347",
+      "profils": [
+        "tous"
+      ],
+      "texte": "L'orientation est accompagnée par le parcours Avenir, de la 6e à la Terminale. Le guide interactif Bonaparte Compass, disponible dans ce prototype, permet de découvrir les niveaux, les enseignements, les spécialités et les grandes familles d'études supérieures. Ses résultats sont uniquement informatifs : ils ne remplacent pas les conseils des professeurs principaux et des psychologues de l'Éducation nationale, ni les décisions du conseil de classe."
+    },
+    {
+      "id": "admissions-etapes",
+      "titre": "Étapes d'admission",
+      "rubrique": "#/admissions",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=519",
+      "profils": [
+        "parent",
+        "visiteur",
+        "tous"
+      ],
+      "texte": "Pour inscrire un enfant, la famille dépose une demande en ligne sur la plateforme officielle du lycée (EDUKA), en créant un compte si l'enfant n'a jamais été inscrit. Les étapes publiées sont : remplir le formulaire de demande ; entretien ou tests de placement ; confirmation par le chef d'établissement ; paiement des frais d'inscription ou de réinscription ; arrivée de l'élève. En maternelle, la famille rencontre un enseignant. En primaire, au collège et en Seconde, des tests de placement sont prévus pour les élèves venant d'établissements non homologués. En Première et Terminale, la décision repose sur les bulletins, avec vérification des spécialités suivies. Le prototype Bonaparte Reboot ne transmet aucune candidature réelle."
+    },
+    {
+      "id": "admissions-documents",
+      "titre": "Documents nécessaires pour l'admission",
+      "rubrique": "#/admissions/documents",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=519",
+      "profils": [
+        "parent",
+        "visiteur",
+        "tous"
+      ],
+      "texte": "Les documents demandés sont : passeport valide de l'élève et des responsables légaux ; attestation de scolarité de l'école d'origine ; bulletins de l'année en cours et de l'année précédente ; carnet de vaccination ; QID (carte d'identité qatarienne) de l'élève et des responsables, recto-verso ; livret de famille ou acte de naissance et acte de mariage des parents ; attestation de l'employeur concernant la prise en charge des frais, ou déclaration sur l'honneur pour certaines situations. Un dossier incomplet n'est pas examiné."
+    },
+    {
+      "id": "admissions-tarifs",
+      "titre": "Tarifs, frais de scolarité et calendrier d'inscription",
+      "rubrique": "#/admissions",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/?p=519",
+      "profils": [
+        "parent",
+        "visiteur",
+        "tous"
+      ],
+      "texte": "Le calendrier des inscriptions et les grilles tarifaires (frais de scolarité, frais d'inscription, prix et montants) sont publiés par le lycée sous forme de documents officiels sur son site. Bonaparte AI ne communique aucun montant ni aucune date d'inscription : ces informations doivent être consultées directement sur le site officiel du lycée."
+    },
+    {
+      "id": "contact",
+      "titre": "Contacter le lycée",
+      "rubrique": "#/pratique/contacts",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/contact-us/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Les coordonnées officielles du lycée sont publiées sur la page « Contact » du site officiel lycee-bonaparte.fr. Le prototype ne reproduit volontairement ni numéro de téléphone ni adresse e-mail pour éviter toute information obsolète."
+    },
+    {
+      "id": "vie-scolaire",
+      "titre": "Vie du lycée",
+      "rubrique": "#/vie",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/en/educational-excellence-at-the-service-of-all-students/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "La vie du lycée comprend des clubs, des concours, l'engagement bénévole, un centre de loisirs et l'Académie Bonaparte, dont les activités sportives sont encadrées par des entraîneurs et réservées aux familles du lycée. Parmi les temps forts publiés par le lycée : Cré@school, le Mai des langues, la fête de la francophonie, la semaine de la langue arabe, le marché de Noël, le spectacle de talents et la cérémonie de remise des diplômes."
+    },
+    {
+      "id": "clubs-demo",
+      "titre": "Clubs de démonstration (Bonaparte Life)",
+      "rubrique": "#/espace/clubs",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "eleve",
+        "parent",
+        "tous"
+      ],
+      "texte": "Dans le prototype, les clubs de démonstration sont : Club Robotique & Fab'Lab, Club Théâtre, Chorale, Club Escalade, Club Échecs, Club Journal du lycée, Club Éco-délégués « No Plastic », Club Arts plastiques, Club Débat & Model United Nations, Club Natation. Les jours, horaires et nombres de places sont fictifs. Un élève peut simuler une inscription depuis son espace Bonaparte Connect ; l'activité est alors ajoutée à son agenda de démonstration. Aucune inscription réelle n'est transmise."
+    },
+    {
+      "id": "infos-pratiques",
+      "titre": "Informations pratiques",
+      "rubrique": "#/pratique",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "parent",
+        "tous"
+      ],
+      "texte": "La rubrique Informations pratiques du site regroupe : le calendrier, la restauration (self), le transport scolaire, la santé scolaire, les contacts, les règlements intérieurs et les services. Pour chacun de ces sujets, les modalités détaillées et à jour sont publiées sur le site officiel du lycée, lycee-bonaparte.fr."
+    },
+    {
+      "id": "restauration",
+      "titre": "Restauration",
+      "rubrique": "#/pratique/restauration",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "parent",
+        "tous"
+      ],
+      "texte": "Le campus dispose d'un self. Le site officiel du lycée possède une rubrique dédiée à la cantine. Les menus, les tarifs et les modalités d'inscription à la restauration ne figurent pas dans la base documentaire de ce prototype : ils doivent être consultés sur le site officiel."
+    },
+    {
+      "id": "transport",
+      "titre": "Transport scolaire",
+      "rubrique": "#/pratique/transport",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "parent",
+        "tous"
+      ],
+      "texte": "Le site officiel du lycée possède une rubrique consacrée au transport scolaire. Les circuits, horaires et tarifs ne figurent pas dans la base documentaire de ce prototype : ils doivent être consultés sur le site officiel."
+    },
+    {
+      "id": "sante",
+      "titre": "Santé scolaire",
+      "rubrique": "#/pratique/sante",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le lycée dispose d'un service de santé avec des infirmiers, ainsi que d'un psychologue. Bonaparte AI ne traite aucune information médicale personnelle. Pour toute question de santé concernant un élève, il faut s'adresser directement au service de santé du lycée."
+    },
+    {
+      "id": "reglements",
+      "titre": "Règlements",
+      "rubrique": "#/pratique/reglements",
+      "source": "officiel",
+      "url": "https://lycee-bonaparte.fr/",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le lycée publie un règlement intérieur pour le primaire et un règlement intérieur pour le secondaire, mis à jour chaque année scolaire, sur son site officiel. Le prototype n'en reproduit pas le contenu : seule la version officielle fait foi."
+    },
+    {
+      "id": "connect",
+      "titre": "Bonaparte Connect",
+      "rubrique": "#/connect",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Bonaparte Connect est le portail de démonstration du projet Bonaparte Reboot. Il propose quatre profils fictifs : Parent, Élève, Enseignant et Visiteur, chacun avec son tableau de bord. La connexion est simulée : aucun compte réel n'est utilisé et aucune donnée personnelle n'est demandée. Le portail n'est pas connecté à Pronote ni à EDUKA."
+    },
+    {
+      "id": "calendrier-demo",
+      "titre": "Calendrier de démonstration",
+      "rubrique": "#/espace/calendrier",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Le calendrier interactif de Bonaparte Connect présente des événements fictifs classés en quatre catégories : événements, activités, réunions et dates importantes. Il propose une vue mensuelle, une vue liste, des filtres et la navigation entre les mois. Les dates affichées sont des exemples et ne constituent pas le calendrier officiel du lycée."
+    },
+    {
+      "id": "ressources-demo",
+      "titre": "Ressources pédagogiques (enseignants)",
+      "rubrique": "#/espace/ressources",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "enseignant"
+      ],
+      "texte": "L'espace Enseignant de démonstration propose des ressources pédagogiques fictives : fiches de séquence, gabarits de présentation, guide du numérique et ressources sur l'accessibilité. Il ne contient ni notes, ni dossiers d'élèves, ni données professionnelles réelles."
+    },
+    {
+      "id": "accessibilite",
+      "titre": "Accessibilité (Bonaparte Access)",
+      "rubrique": "#/accessibilite",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Bonaparte Access regroupe les préférences d'accessibilité du site : augmenter ou diminuer la taille du texte, activer le contraste renforcé, réduire les animations, police plus lisible et réinitialiser. Le site est utilisable entièrement au clavier, avec un focus visible et un lien d'évitement vers le contenu. Les préférences sont enregistrées uniquement dans le navigateur."
+    },
+    {
+      "id": "ia-confidentialite",
+      "titre": "Bonaparte AI et confidentialité",
+      "rubrique": "#/assistant",
+      "source": "demo",
+      "url": "",
+      "profils": [
+        "tous"
+      ],
+      "texte": "Bonaparte AI est un assistant local de démonstration. Les questions sont traitées sur la machine de démonstration par un modèle exécuté avec Ollama ; aucune question n'est envoyée à un service d'IA distant. Les conversations ne sont pas enregistrées sur le serveur. L'utilisateur peut effacer sa conversation à tout moment. L'assistant ne donne accès à aucune donnée personnelle d'élève, de famille ou de personnel."
+    }
+  ]
+}
