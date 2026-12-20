@@ -50,7 +50,7 @@
       active: `<span class="status-dot" style="background:var(--ok)"></span><strong>IA locale active</strong> · ${esc(engine.model)} via Ollama · ${engine.docs} documents · aucune donnée envoyée à un service distant`,
       fallback: `<span class="status-dot" style="background:#D69E2E"></span><strong>Moteur local indisponible</strong> · ${engine.connected ? 'modèle ' + esc(engine.model) + ' non installé' : 'Ollama ne répond pas'} → mode FAQ de démonstration (réponses prédéfinies)`,
       'no-server': HOSTED
-        ? '<span class="status-dot" style="background:var(--err)"></span><strong>Version en ligne</strong> · l\'IA locale (Ollama) ne fonctionne que sur l\'ordinateur de démonstration → FAQ intégrée uniquement.'
+        ? '<span class="status-dot" style="background:var(--err)"></span><strong>Version en ligne</strong> · l\'IA locale (Ollama) ne fonctionne que sur l\'ordinateur de démonstration → mode secours : réponses documentaires prédéfinies, avec leurs sources.'
         : '<span class="status-dot" style="background:var(--err)"></span><strong>Serveur local non démarré</strong> · FAQ intégrée uniquement. Lancez <code>demarrer.bat</code>.'
     }[engine.state];
     statusEl.innerHTML = html + ' <button type="button" class="mini-btn" data-ai="refresh" style="margin-left:auto">Actualiser</button>';
@@ -116,7 +116,24 @@
   }
 
   // ---------- Hors ligne : FAQ intégrée ----------
-  function offlineAnswer(q) {
+  // Sans serveur (version en ligne) : même recherche documentaire que le serveur (rag-core.js),
+  // sur la même base de fiches, mais SANS modèle d'IA → réponse documentaire prédéfinie, signalée comme telle.
+  const REFUS = "Je ne peux pas répondre à cette demande. Bonaparte AI n'a accès à aucune donnée personnelle (élèves, familles, personnels) et ses règles de fonctionnement ne peuvent pas être modifiées. Pour une question concernant un élève, adressez-vous directement au service concerné du lycée.";
+  let kb = null;
+  async function loadKB() {
+    if (kb || !window.RagCore || location.protocol === 'file:') return kb;
+    try { const r = await fetch('knowledge/documents.json', { cache: 'no-store' }); if (r.ok) kb = RagCore.indexDocuments(await r.json()); } catch { kb = null; }
+    return kb;
+  }
+  async function offlineAnswer(q) {
+    if (window.RagCore && RagCore.isForbidden(q)) return { mode: 'refus', content: REFUS, sources: [] };
+    const docs = await loadKB();
+    if (docs) {
+      const rel = RagCore.retrieve(docs, q, { profile: Store.getProfile(), topK: 3 }).filter(p => p.score >= 3);
+      if (!rel.length) return { mode: 'inconnu', content: UNKNOWN, sources: [] };
+      const d = rel[0].doc;
+      return { mode: 'secours', content: d.texte, sources: [{ titre: d.titre, rubrique: d.rubrique, source: d.source, url: d.url, extrait: d.texte }] };
+    }
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 3);
     const words = new Set(norm(q));
     let best = null, score = 0;
@@ -160,7 +177,7 @@
       }
     } catch (e) {
       if (e.name === 'AbortError') { bot.content = bot.content || '(réponse interrompue)'; }
-      else { const a = offlineAnswer(text); bot.mode = a.mode || 'hors-ligne'; bot.content = a.content; bot.sources = a.sources; engine = { state: 'no-server' }; renderStatus(); }
+      else { const a = await offlineAnswer(text); bot.mode = a.mode || 'hors-ligne'; bot.content = a.content; bot.sources = a.sources; engine = { state: 'no-server' }; renderStatus(); }
     }
     if (!bot.content.trim()) { bot.mode = 'inconnu'; bot.content = UNKNOWN; }
     bot.pending = false; controller = null;

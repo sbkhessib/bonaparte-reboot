@@ -15,7 +15,7 @@ Prototype de refonte numérique du **Lycée français Bonaparte de Doha**, réal
 - **Dossier de présentation (PDF) :** https://sbkhessib.github.io/bonaparte-reboot/dossier.pdf
 - **Comptes de démonstration :** sur la page de connexion, choisir un profil (Parent, Élève, Enseignant ou Visiteur). Aucun mot de passe réel.
 
-La version en ligne contient tout le site, Bonaparte Connect, Life, Compass et Access. **L'IA locale ne tourne pas en ligne** (elle a besoin d'Ollama sur l'ordinateur de démonstration) : l'assistant l'indique clairement et répond avec la FAQ intégrée. Pour voir la vraie IA locale, lancer le projet sur l'ordinateur avec `demarrer.bat`.
+La version en ligne contient tout le site, Bonaparte Connect, Life, Compass et Access. **L'IA locale ne tourne pas en ligne** (elle a besoin d'Ollama sur l'ordinateur de démonstration) : l'assistant l'indique clairement et passe en **mode secours** : il cherche dans la même base de 24 fiches et affiche la fiche trouvée avec sa source, sans rédiger de réponse. Pour voir la vraie IA locale, lancer le projet sur l'ordinateur avec `demarrer.bat`.
 
 ---
 

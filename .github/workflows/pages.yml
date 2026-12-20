@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir _site
           cp -r public/. _site/
+          mkdir _site/knowledge && cp knowledge/documents.json _site/knowledge/
           cp dossier/Bonaparte-Reboot-Dossier-de-presentation.pdf _site/dossier.pdf
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

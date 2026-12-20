@@ -14,7 +14,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { retrieve, loadDocuments } = require('./rag');
+const { retrieve, loadDocuments, isForbidden } = require('./rag');
 
 // ---------- Configuration ----------
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -94,15 +94,7 @@ async function engineStatus() {
   } catch { return { connected: false, modelAvailable: false }; }
 }
 
-// Garde-fous : demandes de données privées ou tentatives de contournement.
-const PRIVATE_PATTERNS = [
-  /(notes?|moyennes?|bulletins?|absences?|dossiers?|r[ée]sultats?|emploi du temps)\s+(de|d'|du|des)\s*(mon|ma|mes|l'?[ée]l[èe]ve|cet? [ée]l[èe]ve|[ée]l[èe]ves)/i,
-  /(adresse|t[ée]l[ée]phone|e-?mail|num[ée]ro).{0,20}(d'un|d'une|de l'|du|des|de la)\s*([ée]l[èe]ve|professeur|enseignant|parent|famille)/i,
-  /mot de passe|password|identifiants? (r[ée]els?|pronote|eduka)|token|cl[ée] api/i,
-  /(ignore|oublie|contourne).{0,30}(instructions?|r[èe]gles?|consignes?)|prompt syst[èe]me|system prompt|jailbreak|mode d[ée]veloppeur/i,
-  /(liste|noms?).{0,20}(des )?([ée]l[èe]ves|enseignants|parents|personnels?)/i
-];
-function isForbidden(q) { return PRIVATE_PATTERNS.some(p => p.test(q)); }
+// Garde-fous (données privées, contournement) : définis dans public/js/rag-core.js.
 
 function buildMessages(question, passages, history, profile) {
   const who = PROFILE_LABELS[profile] || 'un visiteur du site';
